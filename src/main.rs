@@ -26,7 +26,7 @@ async fn main() {
     let llm = llm::LlmClient::new(config.clone());
     let state = routes::AppState {store, llm};
     let app = routes::router(state).fallback_service(ServeDir::new("./static")).layer(TraceLayer::new_for_http());
-    let addr = SocketAddr::from(([127,0,0,1], config.port));
+    let addr = SocketAddr::from(([0,0,0,0], config.port));
     let listener = tokio::net::TcpListener::bind(addr).await.expect("Could not bind to port is something else using it?");
     tracing::info!("Chatbot is running at http://{}", addr);
     axum::serve(listener, app).with_graceful_shutdown(shutdown_signal()).await.expect("Server crashed")
