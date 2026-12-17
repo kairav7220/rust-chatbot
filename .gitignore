@@ -3,3 +3,6 @@
 /data
 .idea/
 *.log
+
+.vercel
+.env*
